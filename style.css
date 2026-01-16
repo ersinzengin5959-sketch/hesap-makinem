@@ -1,0 +1,153 @@
+:root {
+    --bg-dark: #1a1a1a;
+    --card-dark: #2d2d2d;
+    --yellow: #ffcc00;
+    --text: #ffffff;
+    --border-width: 2px;
+}
+
+body {
+    background: #000;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+.calc-container {
+    width: 100%;
+    max-width: 400px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-dark);
+}
+
+/* ÜST EKRAN */
+.display-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 40px 25px;
+}
+
+.current-val { 
+    font-size: 4.5rem; 
+    color: var(--text); 
+    text-shadow: 0 0 10px rgba(255,255,255,0.2);
+}
+
+/* TUŞ TAKIMI ALANI */
+.keypad {
+    flex: 1.5;
+    background: var(--card-dark);
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+    padding: 25px;
+    box-shadow: 0 -15px 40px rgba(0,0,0,0.6);
+}
+
+/* ORTAK BUTON ÖZELLİĞİ (Sarı Çerçeve ve Çıkıntılı Duruş) */
+.numbers-grid button, .op-btn, .btn-clear {
+    background: #333;
+    border: var(--border-width) solid var(--yellow); /* Sarı Kenarlık */
+    border-radius: 15px;
+    color: white;
+    font-size: 1.4rem;
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+    /* Dışarı çıkık durması için gölge (3D efekti) */
+    box-shadow: 0 4px 0 #b38f00;
+    transition: 0.05s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* BASILINCA İÇE GÖMÜLME EFEKTİ (Tüm Butonlar İçin) */
+.numbers-grid button:active, .op-btn:active, .btn-clear:active {
+    transform: translateY(4px); /* Aşağı iner */
+    box-shadow: 0 0px 0 #b38f00; /* Gölge kaybolur (gömülme hissi) */
+    background: #444; /* Basılınca hafif renk değişimi */
+}
+
+/* SİLME TUŞU ÖZEL */
+.btn-clear {
+    width: 100%;
+    height: 50px;
+    margin-bottom: 20px;
+    color: var(--yellow);
+}
+
+/* SAYI VE İŞLEM GRİD DÜZENİ */
+.main-keys { display: flex; gap: 20px; height: 80%; }
+
+.numbers-grid {
+    flex: 3;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.ops-grid {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.op-btn {
+    width: 100%;
+    height: 100%;
+}
+
+/* EŞİTTİR: ÖZEL SARI DOLGU */
+/* EŞİTTİR: TAM YUVARLAK VE MEKANİK */
+.equal-btn {
+    background: var(--yellow) !important;
+    color: black !important;
+    border: none !important;
+    
+    /* Tam yuvarlak olması için genişlik ve yükseklik eşit olmalı */
+    width: 60px !important; 
+    height: 60px !important;
+    border-radius: 50% !important; /* Bu yuvarlak yapar */
+    
+    font-size: 2rem !important;
+    font-weight: bold !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    
+    /* İçe gömülme efekti için çıkıntı */
+    box-shadow: 0 4px 0 #b38f00 !important;
+    transition: 0.05s !important;
+    margin-top: auto; /* En alta yerleşmesi için */
+}
+
+.equal-btn:active {
+    transform: translateY(4px) !important;
+    box-shadow: 0 0px 0 #b38f00 !important;
+}
+
+/* Yan Yatırma Butonu İkon Rengi */
+#rotate-btn i {
+    color: var(--yellow);
+}
+/* ÜSTTEKİ GEÇMİŞ İŞLEM YAZISI */
+.previous-op { 
+    font-size: 1.4rem; 
+    color: var(--yellow); /* Rengi Siyah yerine Sarı yaptık */
+    font-weight: 500;
+    min-height: 1.6rem; /* Yazı yokken alanın çökmemesi için */
+    opacity: 0.9; /* Biraz daha belirgin olsun */
+    text-shadow: 0 0 8px rgba(255, 204, 0, 0.4); /* Hafif sarı parlama */
+    transition: all 0.3s ease; /* Sayı yukarı çıkarken yumuşak geçiş yapar */
+    margin-bottom: 5px;
+}
